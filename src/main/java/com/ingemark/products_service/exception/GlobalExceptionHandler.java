@@ -125,24 +125,24 @@ public class GlobalExceptionHandler {
     return new ResponseEntity<>(body, HttpStatus.BAD_REQUEST);
   }
 
-    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
-    public ResponseEntity<ErrorResponse> handleTypeMismatch(
-            MethodArgumentTypeMismatchException ex,
-            HttpServletRequest request) {
+  @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+  public ResponseEntity<ErrorResponse> handleTypeMismatch(
+      MethodArgumentTypeMismatchException ex, HttpServletRequest request) {
 
-        String message = String.format("Invalid value for parameter '%s': %s", ex.getName(), ex.getValue());
+    String message =
+        String.format("Invalid value for parameter '%s': %s", ex.getName(), ex.getValue());
 
-        ErrorResponse body = new ErrorResponse(
-                ErrorCode.VALIDATION_ERROR,
-                message,
-                null,
-                request.getRequestURI(),
-                HttpStatus.BAD_REQUEST.value(),
-                Instant.now()
-        );
+    ErrorResponse body =
+        new ErrorResponse(
+            ErrorCode.VALIDATION_ERROR,
+            message,
+            null,
+            request.getRequestURI(),
+            HttpStatus.BAD_REQUEST.value(),
+            Instant.now());
 
-        log.warn("Parameter type mismatch: {}", message, ex);
+    log.warn("Parameter type mismatch: {}", message, ex);
 
-        return ResponseEntity.badRequest().body(body);
-    }
+    return ResponseEntity.badRequest().body(body);
+  }
 }
