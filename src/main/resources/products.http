@@ -1,0 +1,95 @@
+### Create product - SUCCESS
+POST http://localhost:8080/api/v1/products
+Content-Type: application/json
+Accept: application/json
+
+{
+  "code": "PROD000001",
+  "name": "Laptop",
+  "priceEur": 499.99,
+  "isAvailable": true
+}
+
+### Create product - VALIDATION ERROR (code/price)
+POST http://localhost:8080/api/v1/products
+Content-Type: application/json
+Accept: application/json
+
+{
+  "code": "",
+  "name": "Laptop",
+  "priceEur": -10,
+  "isAvailable": true
+}
+
+### Create product - DUPLICATE CODE
+POST http://localhost:8080/api/v1/products
+Content-Type: application/json
+Accept: application/json
+
+{
+  "code": "PROD000001",
+  "name": "Another Laptop",
+  "priceEur": 599.99,
+  "isAvailable": true
+}
+
+### Get existing product by ID (success)
+GET http://localhost:8080/api/v1/products/1
+Accept: application/json
+
+### Get non-existing product by ID (404)
+GET http://localhost:8080/api/v1/products/9999
+Accept: application/json
+
+### Get product with invalid ID (e.g., string instead of number)
+GET http://localhost:8080/api/v1/products/abc
+Accept: application/json
+
+### 1. Default fetch (no query params, first page)
+GET http://localhost:8080/api/v1/products
+Accept: application/json
+
+### 2. Fetch second page with size 5
+GET http://localhost:8080/api/v1/products?page=1&size=5
+Accept: application/json
+
+### 3. Sort by name ascending
+GET http://localhost:8080/api/v1/products?sortBy=name&sortDir=asc
+Accept: application/json
+
+### 4. Sort by price descending
+GET http://localhost:8080/api/v1/products?sortBy=priceEur&sortDir=desc
+Accept: application/json
+
+### 5. Filter available products only
+GET http://localhost:8080/api/v1/products?available=true
+Accept: application/json
+
+### 6. Filter unavailable products only
+GET http://localhost:8080/api/v1/products?available=false
+Accept: application/json
+
+### 7. Filter by price range (minPrice only)
+GET http://localhost:8080/api/v1/products?minPrice=50
+Accept: application/json
+
+### 8. Filter by price range (maxPrice only)
+GET http://localhost:8080/api/v1/products?maxPrice=150
+Accept: application/json
+
+### 9. Filter by price range (minPrice and maxPrice)
+GET http://localhost:8080/api/v1/products?minPrice=50&maxPrice=150
+Accept: application/json
+
+### 10. Combined filters (availability + price range + sorting)
+GET http://localhost:8080/api/v1/products?available=true&minPrice=50&maxPrice=130&sortBy=name&sortDir=desc
+Accept: application/json
+
+### 12. Invalid numeric parameter (page as string)
+GET http://localhost:8080/api/v1/products?page=abc
+Accept: application/json
+
+### 14. No results match filter
+GET http://localhost:8080/api/v1/products?available=false&minPrice=1000
+Accept: application/json
