@@ -1,6 +1,6 @@
-DROP SCHEMA IF EXISTS products_schema CASCADE;
-CREATE SCHEMA products_schema;
-SET search_path TO products_schema;
+DROP SCHEMA IF EXISTS products CASCADE;
+CREATE SCHEMA products;
+SET search_path TO products;
 
 CREATE TABLE products (
       id BIGSERIAL PRIMARY KEY,
